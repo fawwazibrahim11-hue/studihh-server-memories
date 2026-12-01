@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>
+/* apply the saved theme before first paint (Onyx by default) */
+(function(){var t='onyx';try{t=localStorage.getItem('studih-theme')||'onyx'}catch(e){}
+if(t==='sync')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.setAttribute('data-dtheme',t)})();
+</script>
+<title>The Studih Archives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="boot" class="boot">
+  <div class="boot-logo">TS</div>
+  <p class="boot-t">Opening The Studih Archives</p>
+  <p class="boot-s" id="bootStatus">Loading messages…</p>
+</div>
+
+<div class="app" id="app" hidden>
+  <!-- server rail -->
+  <nav class="rail" aria-label="Servers">
+    <button class="rail-srv active" id="srvIcon" title="The Studih"><span>TS</span></button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" data-act="calendar" title="Jump to date"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 7h14v10H5V9Zm2 2v2h2v-2H7Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2Zm-8 4v2h2v-2H7Zm4 0v2h2v-2h-2Z"/></svg></button>
+    <button class="rail-btn" data-act="themes" title="Appearance (theme)"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.8 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1a1.5 1.5 0 0 1 1.1-2.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button>
+    <button class="rail-btn" data-act="search" title="Search (Ctrl+F)"><svg viewBox="0 0 24 24"><path d="M15.6 14.2A7 7 0 1 0 14.2 15.6l5.1 5.1 1.4-1.4-5.1-5.1ZM10 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg></button>
+  </nav>
+
+  <!-- channel sidebar -->
+  <aside class="side" id="side">
+    <header class="side-head"><span id="serverName">The Studih</span><span class="side-badge">Archive</span></header>
+    <div class="side-scroll">
+      <div class="cat"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>Text channels</div>
+      <a class="chan active" href="#" data-act="present"><span class="chan-hash">#</span><span id="chanName">general</span><span class="chan-count" id="chanCount"></span></a>
+      <div class="cat"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>Browse</div>
+      <button class="chan" data-act="first"><svg class="chan-ic" viewBox="0 0 24 24"><path d="M5 4h14v2H5zM12 8l-6 6h4v6h4v-6h4z"/></svg>First message</button>
+      <button class="chan" data-act="present"><svg class="chan-ic" viewBox="0 0 24 24"><path d="M5 18h14v2H5zM12 16l6-6h-4V4h-4v6H6z"/></svg>Latest message</button>
+      <button class="chan" data-act="calendar"><svg class="chan-ic" viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 7h14v10H5V9Z"/></svg>Jump to date…</button>
+      <button class="chan" data-q="has:attachment"><svg class="chan-ic" viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5Z"/></svg>Attachments</button>
+      <button class="chan" data-q="has:reaction"><svg class="chan-ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-3.5 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 18a6 6 0 0 1-5.2-3h10.4A6 6 0 0 1 12 18Z"/></svg>Reactions</button>
+      <button class="chan" data-q="has:link"><svg class="chan-ic" viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0ZM8.5 19.5a4 4 0 0 1-2.8-6.8l2.1-2.1 1.4 1.4-2.1 2.1a2 2 0 0 0 2.8 2.8l2.1-2.1 1.4 1.4-2.1 2.1a4 4 0 0 1-2.8 1.2Zm7.8-5.7-1.4-1.4 2.1-2.1a2 2 0 0 0-2.8-2.8l-2.1 2.1-1.4-1.4 2.1-2.1a4 4 0 0 1 5.6 5.6l-2.1 2.1Z"/></svg>Links</button>
+      <div class="side-stats" id="sideStats"></div>
+    </div>
+    <div class="side-user">
+      <div class="av sm viewer"><svg viewBox="0 0 24 24"><path d="M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></div>
+      <div class="side-user-t"><b>Archive viewer</b><span>Read-only</span></div>
+      <button class="icon-btn" data-act="themes" title="Appearance"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- main column -->
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn mob" data-act="drawer" title="Channels"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+      <span class="top-hash">#</span><h1 class="top-name" id="topName">general</h1>
+      <span class="top-topic" id="topTopic"></span>
+      <div class="top-tools">
+        <button class="icon-btn" data-act="first" title="Jump to first message"><svg viewBox="0 0 24 24"><path d="M5 4h14v2H5zM12 8l-6 6h4v6h4v-6h4z"/></svg></button>
+        <button class="icon-btn" data-act="calendar" title="Jump to date"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 7h14v10H5V9Zm2 2v2h2v-2H7Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2Z"/></svg></button>
+        <button class="icon-btn on" data-act="members" id="membersBtn" title="Member list"><svg viewBox="0 0 24 24"><path d="M14.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM3 19c0-3.3 3.6-5 8-5s8 1.7 8 5v1H3v-1Zm15.5-8.6a3 3 0 0 0 0-4.8A3 3 0 0 1 21 8a3 3 0 0 1-2.5 2.4ZM21 19v1h2v-1c0-2-1.4-3.5-3.6-4.3A5.5 5.5 0 0 1 21 19Z"/></svg></button>
+        <div class="search" id="searchWrap">
+          <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search messages">
+          <button class="search-ic" id="qIcon" tabindex="-1" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.6 14.2A7 7 0 1 0 14.2 15.6l5.1 5.1 1.4-1.4-5.1-5.1ZM10 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg></button>
+          <div class="pop" id="qPop" hidden></div>
+        </div>
+        <button class="icon-btn mob" data-act="search" title="Search"><svg viewBox="0 0 24 24"><path d="M15.6 14.2A7 7 0 1 0 14.2 15.6l5.1 5.1 1.4-1.4-5.1-5.1ZM10 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg></button>
+      </div>
+    </header>
+
+    <div class="body-row">
+      <section class="chat">
+        <div class="scroller" id="scroller">
+          <div class="welcome" id="welcome" hidden>
+            <div class="welcome-ic">#</div>
+            <h2>Welcome to #<span id="welcomeName">general</span>!</h2>
+            <p id="welcomeText">This is the start of the archive.</p>
+          </div>
+          <ol class="list" id="list" aria-label="Messages"></ol>
+          <div class="tail" id="tail"></div>
+        </div>
+        <div class="newer-bar" id="newerBar" hidden>
+          <span>You're viewing older messages</span>
+          <button data-act="present">Jump to present <svg viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg></button>
+        </div>
+        <footer class="composer">
+          <div class="composer-box"><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2ZM9 7a3 3 0 0 1 6 0v2H9V7Z"/></svg><span id="composerText">This is a read-only archive. Messages can't be sent here.</span></div>
+        </footer>
+      </section>
+
+      <aside class="members" id="members" aria-label="Members"></aside>
+
+      <aside class="results" id="results" hidden aria-label="Search results">
+        <header class="res-head">
+          <button class="icon-btn" data-act="close-search" title="Close search"><svg viewBox="0 0 24 24"><path d="M18.4 4.2 12 10.6 5.6 4.2 4.2 5.6 10.6 12l-6.4 6.4 1.4 1.4 6.4-6.4 6.4 6.4 1.4-1.4-6.4-6.4 6.4-6.4z"/></svg></button>
+          <div class="res-count" id="resCount"></div>
+          <div class="res-sort" id="resSort">
+            <button data-sort="new" class="on">Newest</button><button data-sort="old">Oldest</button>
+          </div>
+        </header>
+        <div class="res-chips" id="resChips"></div>
+        <div class="res-body" id="resBody"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="profile" id="profile" hidden role="dialog" aria-label="User profile"></div>
+<div class="modal" id="modal" hidden role="dialog"></div>
+<div class="toast" id="toast" hidden></div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
